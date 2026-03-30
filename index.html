@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pou Ou 💖</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background: radial-gradient(circle at top, #1a1a40, #0f0c29, #000);
+    overflow:hidden;
+    font-family: 'Segoe UI', sans-serif;
+    text-align:center;
+    color:white;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity:0.2;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.1;}
+    to{opacity:0.3;}
+}
+
+h1{
+    margin-top:50px;
+    font-weight:300;
+    letter-spacing:1px;
+}
+
+#btnHeart{
+    margin-top:70px;
+    font-size:26px;
+    padding:18px 35px;
+    border:none;
+    border-radius:50px;
+    background: linear-gradient(45deg,#ff4b6e,#ff758c);
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 25px #ff4b6e;
+    transition:0.3s;
+}
+
+#btnHeart:hover{
+    transform:scale(1.1);
+}
+
+#message{
+    display:none;
+    margin-top:40px;
+    width:85%;
+    margin-left:auto;
+    margin-right:auto;
+    font-size:20px;
+    line-height:1.8;
+    white-space:pre-line;
+}
+
+.signature{
+    margin-top:20px;
+    font-style:italic;
+    color:#ff9ecb;
+    font-size:18px;
+}
+
+.fall{
+    position:absolute;
+    top:-10px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10vh);}
+    100%{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Gen yon ti sipriz pou ou ✨</h1>
+
+<button id="btnHeart" onclick="startLove()">
+💖 Klike sou mwen
+</button>
+
+<div id="message"></div>
+
+<script>
+
+const text = `💖 Merci paske u banm chans mw, 
+mpral fè tout sa m konnen pou m tretew tankou princess 👸 kèw ye a.
+Mw renmenw anpil babe 💕`;
+
+const signature = "\n\n— Lewis 💌";
+
+function typeWriter(text, element, speed, callback){
+    let i = 0;
+    function typing(){
+        if(i < text.length){
+            element.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, speed);
+        } else if(callback){
+            callback();
+        }
+    }
+    typing();
+}
+
+function startLove(){
+    document.getElementById("btnHeart").style.display="none";
+    const messageDiv = document.getElementById("message");
+    messageDiv.style.display="block";
+    messageDiv.innerHTML="";
+    
+    typeWriter(text, messageDiv, 50, function(){
+        const sign = document.createElement("div");
+        sign.classList.add("signature");
+        sign.innerText = signature;
+        messageDiv.appendChild(sign);
+    });
+}
+
+for(let i=0;i<60;i++){
+    let element=document.createElement("div");
+    element.classList.add("fall");
+
+    if(Math.random() > 0.5){
+        element.innerHTML="⭐";
+    }else{
+        element.innerHTML="💖";
+    }
+
+    element.style.left=Math.random()*100+"vw";
+    element.style.fontSize=(Math.random()*20+12)+"px";
+    element.style.animationDuration=(Math.random()*6+4)+"s";
+
+    document.body.appendChild(element);
+}
+
+</script>
+
+</body>
+</html>
